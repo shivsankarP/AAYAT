@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAYAT ALQASR Document Clearing LLC | Premium Corporate & Immigration Services UAE</title>
+  <meta name="description" content="Premium document clearing, business setup, visa assistance, legal translation, and PRO solutions in the United Arab Emirates." />
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=1.0.1" />
+</head>
+<body>
+
+
+  <!-- Global Particle Canvas (fixed, covers all sections) -->
+  <canvas id="particleCanvas" style="position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0;"></canvas>
+
+  <!-- Page Transition Curtain -->
+  <div id="page-curtain"></div>
+
+  <!-- HEADER & NAVIGATION -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#home" id="logoLink">
+      <span>AAYAT ALQASR</span>
+      <span>DOCUMENT CLEARING LLC</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active" data-section="home">HOME</a></li>
+      <li><a href="#about" data-section="about">ABOUT</a></li>
+      <li><a href="#services" data-section="services">SERVICES</a></li>
+      <li><a href="#contact" data-section="contact">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home">
+    
+    <div class="section-inner hero-content">
+      <!-- Animated Emblem -->
+      <svg class="hero-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="60,8 112,30 112,90 60,112 8,90 8,30" stroke="url(#emblemGold)" stroke-width="1.5" />
+        <polygon points="60,20 98,40 98,80 60,98 22,80 22,40" stroke="url(#emblemGold)" stroke-width="0.5" opacity="0.6" />
+        <circle cx="60" cy="60" r="22" stroke="url(#emblemGold)" stroke-width="1" />
+        <circle cx="60" cy="60" r="5" fill="url(#emblemGold)" />
+        <line x1="60" y1="38" x2="60" y2="20" stroke="url(#emblemGold)" stroke-width="0.75" />
+        <line x1="60" y1="82" x2="60" y2="98" stroke="url(#emblemGold)" stroke-width="0.75" />
+        <line x1="38" y1="60" x2="20" y2="60" stroke="url(#emblemGold)" stroke-width="0.75" />
+        <line x1="82" y1="60" x2="98" y2="60" stroke="url(#emblemGold)" stroke-width="0.75" />
+        <text x="60" y="64" text-anchor="middle" font-family="'Cinzel', serif" font-size="7.5" fill="#E6B830" letter-spacing="1.5" font-weight="600">AA</text>
+        
+        <defs>
+          <linearGradient id="emblemGold" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A37B1B" />
+            <stop offset="50%" stop-color="#E6B830" />
+            <stop offset="100%" stop-color="#FFDF7A" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <p class="hero-tag">ESTABLISHED IN UAE &bull; ELITE ADMINISTRATIVE OUTSOURCING</p>
+      <h1 class="hero-title silver-text">Trusted <span>Document Clearing</span> & Business Solutions</h1>
+      <p class="hero-sub">United Arab Emirates &bull; Corporate Liaison & Government Relations</p>
+
+      <div class="hero-cta">
+        <a href="#services" class="btn-gold" id="ctaServicesBtn">OUR SERVICES</a>
+        <a href="#contact" class="btn-outline" id="ctaContactBtn">CONTACT US</a>
+      </div>
+
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SERVICE RUNNING MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item"><span class="marquee-dot"></span>Document Clearing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Attestation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Business Setup</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Legal Translation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Insurance</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Economic Services</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Immigration Services</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Visa Services</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>PRO Services</div>
+      <!-- Duplicate track for infinite loop -->
+      <div class="marquee-item"><span class="marquee-dot"></span>Document Clearing</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Attestation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Business Setup</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Legal Translation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Insurance</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Economic Services</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Immigration Services</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>Visa Services</div>
+      <div class="marquee-item"><span class="marquee-dot"></span>PRO Services</div>
+    </div>
+  </div>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label reveal">About Us</p>
+      <h2 class="section-title reveal silver-text">Your <em>Trusted Partner</em> in the UAE</h2>
+      
+      <div class="about-grid">
+        <!-- Visual orbits & logo -->
+        <div class="about-visual reveal-left">
+          <div class="orbit-ring orbit-2"><div class="orbit-dot"></div></div>
+          <div class="orbit-ring orbit-1"><div class="orbit-dot"></div></div>
+          <div class="about-hex">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0F0E0A" />
+                  <stop offset="100%" stop-color="#1F1A0F" />
+                </linearGradient>
+                <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A37B1B" />
+                  <stop offset="50%" stop-color="#E6B830" />
+                  <stop offset="100%" stop-color="#FFDF7A" />
+                </linearGradient>
+              </defs>
+              <polygon points="100,15 177,57.5 177,142.5 100,185 23,142.5 23,57.5" fill="url(#hexGrad)" stroke="url(#goldBorder)" stroke-width="2" />
+              <polygon points="100,28 165,62.5 165,137.5 100,172 35,137.5 35,62.5" fill="none" stroke="url(#goldBorder)" stroke-width="0.5" opacity="0.3" />
+            </svg>
+            <div class="about-hex-inner">
+              <span class="big-num" id="yearCount">10+</span>
+              <span class="big-label">Years of<br />Excellence</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- About Content -->
+        <div class="reveal-right">
+          <p class="about-text">
+            <strong>AAYAT ALQASR Document Clearing LLC</strong> is a premier administrative solutions and business advisory firm headquartered in the United Arab Emirates. We specialize in navigating the intricate regulatory landscapes of government liaison, document clearance, and corporate setups for organizations and individuals alike.
+          </p>
+          <p class="about-text">
+            With deep expertise in federal regulations, municipal codes, and immigration workflows across the UAE, our dedicated specialists translate complex bureaucratic processes into seamless, stress-free transactions. We prioritize efficiency, confidentiality, and exact precision, enabling you to focus entirely on growth.
+          </p>
+          
+          <div class="about-stats" id="statsContainer">
+            <div class="stat-box reveal">
+              <div class="stat-num" id="cntClients">0</div>
+              <div class="stat-desc">Happy Clients</div>
+            </div>
+            <div class="stat-box reveal" style="transition-delay: 0.1s;">
+              <div class="stat-num" id="cntServices">0</div>
+              <div class="stat-desc">Expert Services</div>
+            </div>
+            <div class="stat-box reveal" style="transition-delay: 0.2s;">
+              <div class="stat-num">100%</div>
+              <div class="stat-desc">UAE Compliant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-label reveal">What We Offer</p>
+      <h2 class="section-title reveal silver-text">Our <em>Services</em></h2>
+      <p class="services-intro reveal">
+        Tailored solutions designed to streamline immigration, company formation, administrative compliance, and corporate liaison operations in the UAE.
+      </p>
+      
+      <div class="services-grid">
+        
+        <!-- Service 1: Document Clearing -->
+        <div class="service-card reveal">
+          <div class="service-num">01</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </span>
+          <h3 class="service-name">Document Clearing</h3>
+          <p class="service-desc">End-to-end administration, processing, submission, and validation with Ministry cabinets, economic departments, and municipal offices.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 2: Attestation -->
+        <div class="service-card reveal" style="transition-delay: 0.05s;">
+          <div class="service-num">02</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+          </span>
+          <h3 class="service-name">Attestation</h3>
+          <p class="service-desc">Certified verification of academic diplomas, corporate registries, marriage certificates, and powers of attorney through Ministry hierarchies.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 3: Business Setup -->
+        <div class="service-card reveal" style="transition-delay: 0.1s;">
+          <div class="service-num">03</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          </span>
+          <h3 class="service-name">Business Setup</h3>
+          <p class="service-desc">Complete company establishment, license structuring (DED Mainland, Free Zone, Offshore), local sponsorship, and registration.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 4: Legal Translation -->
+        <div class="service-card reveal" style="transition-delay: 0.15s;">
+          <div class="service-num">04</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg>
+          </span>
+          <h3 class="service-name">Legal Translation</h3>
+          <p class="service-desc">Official translations of court registries, contracts, and certifications endorsed by the UAE Ministry of Justice in multiple global languages.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 5: Insurance -->
+        <div class="service-card reveal" style="transition-delay: 0.2s;">
+          <div class="service-num">05</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 11 11 13 15 9"></polyline></svg>
+          </span>
+          <h3 class="service-name">Insurance Services</h3>
+          <p class="service-desc">Bespoke risk management consulting including corporate health schemes, liability coverage, and asset insurance backed by leading insurers.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 6: Economic Services -->
+        <div class="service-card reveal" style="transition-delay: 0.25s;">
+          <div class="service-num">06</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </span>
+          <h3 class="service-name">Economic Services</h3>
+          <p class="service-desc">Assistance with trade license adjustments, commercial approvals, registry additions, and regulatory compliance audits.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 7: Immigration Services -->
+        <div class="service-card reveal" style="transition-delay: 0.3s;">
+          <div class="service-num">07</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </span>
+          <h3 class="service-name">Immigration Services</h3>
+          <p class="service-desc">Assisting with border security clearances, entry approvals, residency status changes, and citizenship guidelines.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 8: Visa Services -->
+        <div class="service-card reveal" style="transition-delay: 0.35s;">
+          <div class="service-num">08</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="4"></line><line x1="8" y1="2" x2="8" y2="4"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </span>
+          <h3 class="service-name">Visa Services</h3>
+          <p class="service-desc">Expedited applications for Golden Visas, corporate employment allocations, partner/investor residencies, and family sponsorships.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+        <!-- Service 9: PRO Services -->
+        <div class="service-card reveal" style="transition-delay: 0.4s;">
+          <div class="service-num">09</div>
+          <span class="service-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </span>
+          <h3 class="service-name">PRO Services</h3>
+          <p class="service-desc">Dedicated corporate PRO representation with MOHRE, ICP, Amer, Tasheel, municipal structures, and Ministry chambers.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US SECTION -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="section-title reveal silver-text">Reach <em>Us</em></h2>
+      
+      <div class="contact-wrapper">
+        <!-- Contact Details -->
+        <div class="contact-info reveal-left">
+          <p class="contact-intro">
+            Whether establishing a multi-national entity or securing personal residency clearance, our government relations experts are standing by to expedite your request.
+          </p>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Corporate Office</div>
+              <div class="contact-val">United Arab Emirates<br />Licensed &amp; Registered Entity</div>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Liaison Hotline</div>
+              <div class="contact-val">+971 4 XXX XXXX</div>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">Electronic Inquiries</div>
+              <div class="contact-val">info@aayatalqasr.ae</div>
+            </div>
+          </div>
+          
+          <div class="contact-detail">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Working Hours</div>
+              <div class="contact-val">
+                Monday &ndash; Friday: 9:00 AM &ndash; 6:00 PM<br />
+                Saturday: 9:00 AM &ndash; 1:00 PM (Sunday Closed)
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="contact-form reveal-right">
+          <form id="enquiryForm" onsubmit="return false;">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="Enter your full name" required />
+              <div class="form-line"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="emailAddress">Email Address</label>
+              <input type="email" id="emailAddress" placeholder="name@company.com" required />
+              <div class="form-line"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="serviceType">Service Required</label>
+              <select id="serviceType" required>
+                <option value="" disabled selected>Select a business service</option>
+                <option value="Document Clearing">Document Clearing</option>
+                <option value="Attestation">Attestation</option>
+                <option value="Business Setup">Business Setup</option>
+                <option value="Legal Translation">Legal Translation</option>
+                <option value="Insurance">Insurance Services</option>
+                <option value="Economic Services">Economic Services</option>
+                <option value="Immigration Services">Immigration Services</option>
+                <option value="Visa Services">Visa Services</option>
+                <option value="PRO Services">PRO Services</option>
+              </select>
+              <div class="form-line"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="messageContent">Message</label>
+              <textarea id="messageContent" placeholder="Describe your corporate/individual needs..." required></textarea>
+              <div class="form-line"></div>
+            </div>
+            
+            <button class="submit-btn" id="submitBtn" type="submit">SEND ENQUIRY</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <span>AAYAT ALQASR</span>
+      <span>DOCUMENT CLEARING LLC &bull; UAE</span>
+    </div>
+    
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    
+    <div class="footer-copy">
+      &copy; 2026 <span>AAYAT ALQASR</span>. All Rights Reserved. Designed with Excellence.
+    </div>
+  </footer>
+
+  <!-- JS Logic -->
+  <script type="module" src="script.js?v=1.0.2"></script>
+</body>
+</html>
