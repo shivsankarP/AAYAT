@@ -1,264 +1,444 @@
 import { Renderer, Camera, Geometry, Program, Mesh } from 'https://esm.sh/ogl@1.0.11';
+import * as THREE from 'https://esm.sh/three@0.160.0';
 
-class WebGLParticles {
+class AetherGoldParticles {
+  constructor(container) {
+    this.container = container;
+    this.canvas = document.createElement('canvas');
+    this.ctx = this.canvas.getContext('2d');
+    
+    this.canvas.style.position = 'absolute';
+    this.canvas.style.top = '0';
+    this.canvas.style.left = '0';
+    this.canvas.style.width = '100%';
+    this.canvas.style.height = '100%';
+    this.canvas.style.pointerEvents = 'none';
+    this.canvas.style.zIndex = '0';
+    
+    this.container.appendChild(this.canvas);
+    
+    this.particles = [];
+    this.mouse = { x: null, y: null, radius: 180 };
+    
+    this.init();
+    this.setupEvents();
+    this.animate();
+  }
+  
+  init() {
+    this.resize();
+    this.spawnParticles();
+  }
+  
+  resize() {
+    this.canvas.width = this.container.clientWidth;
+    this.canvas.height = this.container.clientHeight;
+  }
+  
+  spawnParticles() {
+    this.particles = [];
+    const density = (this.canvas.height * this.canvas.width) / 9000;
+    const num = Math.min(Math.max(density, 45), 180);
+    
+    for (let i = 0; i < num; i++) {
+      const size = Math.random() * 2 + 1;
+      const x = Math.random() * (this.canvas.width - size * 4) + size * 2;
+      const y = Math.random() * (this.canvas.height - size * 4) + size * 2;
+      const directionX = (Math.random() * 0.4) - 0.2;
+      const directionY = (Math.random() * 0.4) - 0.2;
+      const color = 'rgba(230, 184, 48, 0.85)';
+      
+      this.particles.push({
+        x, y,
+        directionX, directionY,
+        size, color
+      });
+    }
+  }
+  
+  setupEvents() {
+    const handleMouseMove = (e) => {
+      const rect = this.container.getBoundingClientRect();
+      this.mouse.x = e.clientX - rect.left;
+      this.mouse.y = e.clientY - rect.top;
+    };
+    
+    const handleMouseOut = () => {
+      this.mouse.x = null;
+      this.mouse.y = null;
+    };
+    
+    const handleResize = () => {
+      this.resize();
+      this.spawnParticles();
+    };
+    
+    this.container.addEventListener('mousemove', handleMouseMove);
+    this.container.addEventListener('mouseleave', handleMouseOut);
+    window.addEventListener('resize', handleResize);
+    
+    this.cleanup = () => {
+      this.container.removeEventListener('mousemove', handleMouseMove);
+      this.container.removeEventListener('mouseleave', handleMouseOut);
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(this.animationFrameId);
+    };
+  }
+  
+  animate() {
+    const update = () => {
+      this.animationFrameId = requestAnimationFrame(update);
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      
+      const count = this.particles.length;
+      for (let i = 0; i < count; i++) {
+        const p = this.particles[i];
+        
+        if (p.x > this.canvas.width || p.x < 0) p.directionX = -p.directionX;
+        if (p.y > this.canvas.height || p.y < 0) p.directionY = -p.directionY;
+        
+        if (this.mouse.x !== null && this.mouse.y !== null) {
+          const dx = this.mouse.x - p.x;
+          const dy = this.mouse.y - p.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < this.mouse.radius + p.size) {
+            const forceDirectionX = dx / distance;
+            const forceDirectionY = dy / distance;
+            const force = (this.mouse.radius - distance) / this.mouse.radius;
+            p.x -= forceDirectionX * force * 3.5;
+            p.y -= forceDirectionY * force * 3.5;
+          }
+        }
+        
+        p.x += p.directionX;
+        p.y += p.directionY;
+        
+        this.ctx.beginPath();
+        this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2, false);
+        this.ctx.fillStyle = p.color;
+        this.ctx.fill();
+      }
+      this.connect();
+    };
+    update();
+  }
+  
+  connect() {
+    const count = this.particles.length;
+    const maxDistanceSq = (this.canvas.width / 7.5) * (this.canvas.height / 7.5);
+    
+    for (let a = 0; a < count; a++) {
+      const pa = this.particles[a];
+      for (let b = a + 1; b < count; b++) {
+        const pb = this.particles[b];
+        
+        const dx = pa.x - pb.x;
+        const dy = pa.y - pb.y;
+        const distSq = dx * dx + dy * dy;
+        
+        if (distSq < maxDistanceSq) {
+          const opacityValue = 1 - (distSq / 22000);
+          if (opacityValue <= 0) continue;
+          
+          let nearMouse = false;
+          if (this.mouse.x !== null && this.mouse.y !== null) {
+            const dx_mouse_a = pa.x - this.mouse.x;
+            const dy_mouse_a = pa.y - this.mouse.y;
+            const dist_mouse_a = Math.sqrt(dx_mouse_a * dx_mouse_a + dy_mouse_a * dy_mouse_a);
+            if (dist_mouse_a < this.mouse.radius) {
+              nearMouse = true;
+            }
+          }
+          
+          if (nearMouse) {
+            this.ctx.strokeStyle = `rgba(255, 223, 122, ${opacityValue * 0.85})`;
+          } else {
+            this.ctx.strokeStyle = `rgba(163, 123, 27, ${opacityValue * 0.5})`;
+          }
+          
+          this.ctx.lineWidth = 0.8;
+          this.ctx.beginPath();
+          this.ctx.moveTo(pa.x, pa.y);
+          this.ctx.lineTo(pb.x, pb.y);
+          this.ctx.stroke();
+        }
+      }
+    }
+  }
+}
+
+class VanillaMagicRings {
   constructor(container, options = {}) {
     this.container = container;
     this.options = Object.assign({
-      particleCount: 200,
-      particleSpread: 10,
-      speed: 0.1,
-      particleColors: ['#ffffff'],
-      moveParticlesOnHover: false,
-      particleHoverFactor: 1,
-      alphaParticles: false,
-      particleBaseSize: 100,
-      sizeRandomness: 1,
-      cameraDistance: 20,
-      disableRotation: false,
-      pixelRatio: 1
+      color: '#A37B1B',
+      colorTwo: '#FFDF7A',
+      speed: 1.0,
+      ringCount: 6,
+      attenuation: 10,
+      lineThickness: 2,
+      baseRadius: 0.35,
+      radiusStep: 0.1,
+      scaleRate: 0.1,
+      opacity: 1,
+      blur: 0,
+      noiseAmount: 0.1,
+      rotation: 0,
+      ringGap: 1.5,
+      fadeIn: 0.7,
+      fadeOut: 0.5,
+      followMouse: true,
+      mouseInfluence: 0.2,
+      hoverScale: 1.2,
+      parallax: 0.05,
+      clickBurst: true,
+      eventSource: null
     }, options);
 
-    this.mouse = { x: 0, y: 0 };
+    this.mouse = [0, 0];
+    this.smoothMouse = [0, 0];
+    this.hoverAmount = 0;
+    this.isHovered = false;
+    this.burst = 0;
+
     this.init();
   }
 
   init() {
-    const container = this.container;
-    const {
-      particleCount,
-      particleSpread,
-      speed,
-      particleColors,
-      moveParticlesOnHover,
-      particleHoverFactor,
-      alphaParticles,
-      particleBaseSize,
-      sizeRandomness,
-      cameraDistance,
-      disableRotation,
-      pixelRatio
-    } = this.options;
+    const mount = this.container;
+    const p = this.options;
 
-    const renderer = new Renderer({
-      dpr: pixelRatio,
-      depth: false,
-      alpha: true
+    if (p.blur > 0) {
+      mount.style.filter = `blur(${p.blur}px)`;
+    }
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true });
+    } catch (e) {
+      console.error("WebGL initialization failed:", e);
+      return;
+    }
+
+    if (!renderer.capabilities.isWebGL2) {
+      console.error("WebGL2 is not supported by the browser.");
+      renderer.dispose();
+      return;
+    }
+
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.position = 'absolute';
+    renderer.domElement.style.top = '0';
+    renderer.domElement.style.left = '0';
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    mount.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-0.5, 0.5, 0.5, -0.5, 0.1, 10);
+    camera.position.z = 1;
+
+    const vertexShader = `
+      void main() {
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `;
+
+    const fragmentShader = `
+      precision highp float;
+
+      uniform float uTime, uAttenuation, uLineThickness;
+      uniform float uBaseRadius, uRadiusStep, uScaleRate;
+      uniform float uOpacity, uNoiseAmount, uRotation, uRingGap;
+      uniform float uFadeIn, uFadeOut;
+      uniform float uMouseInfluence, uHoverAmount, uHoverScale, uParallax, uBurst;
+      uniform vec2 uResolution, uMouse;
+      uniform vec3 uColor, uColorTwo;
+      uniform float uRingCount;
+
+      const float HP = 1.5707963;
+      const float CYCLE = 3.45;
+
+      float fade(float t) {
+        return t < uFadeIn ? smoothstep(0.0, uFadeIn, t) : 1.0 - smoothstep(uFadeOut, CYCLE - 0.2, t);
+      }
+
+      float ring(vec2 p, float ri, float cut, float t0, float px) {
+        float t = mod(uTime + t0, CYCLE);
+        float r = ri + t / CYCLE * uScaleRate;
+        float d = abs(length(p) - r);
+        float a = atan(abs(p.y), abs(p.x)) / HP;
+        float th = max(1.0 - a, 0.5) * px * uLineThickness;
+        float h = (1.0 - smoothstep(th, th * 1.5, d)) + 1.0;
+        d += pow(cut * a, 3.0) * r;
+        return h * exp(-uAttenuation * d) * fade(t);
+      }
+
+      void main() {
+        float px = 1.0 / min(uResolution.x, uResolution.y);
+        vec2 p = (gl_FragCoord.xy - 0.5 * uResolution.xy) * px;
+        float cr = cos(uRotation), sr = sin(uRotation);
+        p = mat2(cr, -sr, sr, cr) * p;
+        p -= uMouse * uMouseInfluence;
+        float sc = mix(1.0, uHoverScale, uHoverAmount) + uBurst * 0.3;
+        p /= sc;
+        vec3 c = vec3(0.0);
+        float rcf = max(uRingCount - 1.0, 1.0);
+        for (int i = 0; i < 10; i++) {
+          if (float(i) >= uRingCount) break;
+          float fi = float(i);
+          vec2 pr = p - fi * uParallax * uMouse;
+          vec3 rc = mix(uColor, uColorTwo, fi / rcf);
+          c = mix(c, rc, vec3(ring(pr, uBaseRadius + fi * uRadiusStep, pow(uRingGap, fi), i == 0 ? 0.0 : 2.95 * fi, px)));
+        }
+        c *= 1.0 + uBurst * 2.0;
+        float n = fract(sin(dot(gl_FragCoord.xy + uTime * 100.0, vec2(12.9898, 78.233))) * 43758.5453);
+        c += (n - 0.5) * uNoiseAmount;
+        gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)) * uOpacity);
+      }
+    `;
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uAttenuation: { value: p.attenuation },
+      uResolution: { value: new THREE.Vector2() },
+      uColor: { value: new THREE.Color(p.color) },
+      uColorTwo: { value: new THREE.Color(p.colorTwo) },
+      uLineThickness: { value: p.lineThickness },
+      uBaseRadius: { value: p.baseRadius },
+      uRadiusStep: { value: p.radiusStep },
+      uScaleRate: { value: p.scaleRate },
+      uRingCount: { value: p.ringCount },
+      uOpacity: { value: p.opacity },
+      uNoiseAmount: { value: p.noiseAmount },
+      uRotation: { value: (p.rotation * Math.PI) / 180 },
+      uRingGap: { value: p.ringGap },
+      uFadeIn: { value: p.fadeIn },
+      uFadeOut: { value: p.fadeOut },
+      uMouse: { value: new THREE.Vector2() },
+      uMouseInfluence: { value: p.followMouse ? p.mouseInfluence : 0 },
+      uHoverAmount: { value: 0 },
+      uHoverScale: { value: p.hoverScale },
+      uParallax: { value: p.parallax },
+      uBurst: { value: 0 },
+    };
+
+    const material = new THREE.ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      uniforms,
+      transparent: true
     });
-    const gl = renderer.gl;
-    container.appendChild(gl.canvas);
-    gl.clearColor(0, 0, 0, 0);
 
-    gl.canvas.style.position = 'absolute';
-    gl.canvas.style.top = '0';
-    gl.canvas.style.left = '0';
-    gl.canvas.style.width = '100%';
-    gl.canvas.style.height = '100%';
-    gl.canvas.style.pointerEvents = 'none';
-    gl.canvas.style.zIndex = '1';
-
-    const camera = new Camera(gl, { fov: 15 });
-    camera.position.set(0, 0, cameraDistance);
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+    scene.add(quad);
 
     const resize = () => {
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-      renderer.setSize(width, height);
-      camera.perspective({ aspect: gl.canvas.width / gl.canvas.height });
+      const w = mount.clientWidth;
+      const h = mount.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(dpr);
+      uniforms.uResolution.value.set(w * dpr, h * dpr);
     };
-    window.addEventListener('resize', resize, false);
     resize();
 
-    const handleMouseMove = e => {
-      const rect = container.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-      this.mouse = { x, y };
+    window.addEventListener('resize', resize);
+    const ro = new ResizeObserver(resize);
+    ro.observe(mount);
+
+    const eventEl = p.eventSource || mount;
+
+    const onMouseMove = (e) => {
+      const rect = eventEl.getBoundingClientRect();
+      this.mouse[0] = (e.clientX - rect.left) / rect.width - 0.5;
+      this.mouse[1] = -((e.clientY - rect.top) / rect.height - 0.5);
     };
-
-    if (moveParticlesOnHover) {
-      container.addEventListener('mousemove', handleMouseMove);
-    }
-
-    const hexToRgb = hex => {
-      hex = hex.replace(/^#/, '');
-      if (hex.length === 3) {
-        hex = hex.split('').map(c => c + c).join('');
-      }
-      const int = parseInt(hex, 16);
-      const r = ((int >> 16) & 255) / 255;
-      const g = ((int >> 8) & 255) / 255;
-      const b = (int & 255) / 255;
-      return [r, g, b];
+    const onMouseEnter = () => { this.isHovered = true; };
+    const onMouseLeave = () => {
+      this.isHovered = false;
+      this.mouse[0] = 0;
+      this.mouse[1] = 0;
     };
+    const onClick = () => { this.burst = 1; };
 
-    const count = particleCount;
-    const positions = new Float32Array(count * 3);
-    const randoms = new Float32Array(count * 4);
-    const colors = new Float32Array(count * 3);
-    const defaultColors = ['#ffffff', '#ffffff', '#ffffff'];
-    const palette = particleColors && particleColors.length > 0 ? particleColors : defaultColors;
+    eventEl.addEventListener('mousemove', onMouseMove);
+    eventEl.addEventListener('mouseenter', onMouseEnter);
+    eventEl.addEventListener('mouseleave', onMouseLeave);
+    eventEl.addEventListener('click', onClick);
 
-    for (let i = 0; i < count; i++) {
-      let x, y, z, len;
-      do {
-        x = Math.random() * 2 - 1;
-        y = Math.random() * 2 - 1;
-        z = Math.random() * 2 - 1;
-        len = x * x + y * y + z * z;
-      } while (len > 1 || len === 0);
-      const r = Math.cbrt(Math.random());
-      positions.set([x * r, y * r, z * r], i * 3);
-      randoms.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
-      const col = hexToRgb(palette[Math.floor(Math.random() * palette.length)]);
-      colors.set(col, i * 3);
-    }
+    let frameId;
+    const animate = (t) => {
+      frameId = requestAnimationFrame(animate);
 
-    const geometry = new Geometry(gl, {
-      position: { size: 3, data: positions },
-      random: { size: 4, data: randoms },
-      color: { size: 3, data: colors }
-    });
+      this.smoothMouse[0] += (this.mouse[0] - this.smoothMouse[0]) * 0.08;
+      this.smoothMouse[1] += (this.mouse[1] - this.smoothMouse[1]) * 0.08;
+      this.hoverAmount += ((this.isHovered ? 1 : 0) - this.hoverAmount) * 0.08;
+      this.burst *= 0.95;
+      if (this.burst < 0.001) this.burst = 0;
 
-    const vertex = `
-      attribute vec3 position;
-      attribute vec4 random;
-      attribute vec3 color;
-      
-      uniform mat4 modelMatrix;
-      uniform mat4 viewMatrix;
-      uniform mat4 projectionMatrix;
-      uniform float uTime;
-      uniform float uSpread;
-      uniform float uBaseSize;
-      uniform float uSizeRandomness;
-      
-      varying vec4 vRandom;
-      varying vec3 vColor;
-      
-      void main() {
-        vRandom = random;
-        vColor = color;
-        
-        vec3 pos = position * uSpread;
-        pos.z *= 10.0;
-        
-        vec4 mPos = modelMatrix * vec4(pos, 1.0);
-        float t = uTime;
-        mPos.x += sin(t * random.z + 6.28 * random.w) * mix(0.1, 1.5, random.x);
-        mPos.y += sin(t * random.y + 6.28 * random.x) * mix(0.1, 1.5, random.w);
-        mPos.z += sin(t * random.w + 6.28 * random.y) * mix(0.1, 1.5, random.z);
-        
-        vec4 mvPos = viewMatrix * mPos;
+      uniforms.uTime.value = t * 0.001 * p.speed;
+      uniforms.uMouse.value.set(this.smoothMouse[0], this.smoothMouse[1]);
+      uniforms.uHoverAmount.value = this.hoverAmount;
+      uniforms.uBurst.value = p.clickBurst ? this.burst : 0;
 
-        if (uSizeRandomness == 0.0) {
-          gl_PointSize = uBaseSize;
-        } else {
-          gl_PointSize = (uBaseSize * (1.0 + uSizeRandomness * (random.x - 0.5))) / length(mvPos.xyz);
-        }
-
-        gl_Position = projectionMatrix * mvPos;
-      }
-    `;
-
-    const fragment = `
-      precision highp float;
-      
-      uniform float uTime;
-      uniform float uAlphaParticles;
-      varying vec4 vRandom;
-      varying vec3 vColor;
-      
-      void main() {
-        vec2 uv = gl_PointCoord.xy;
-        float d = length(uv - vec2(0.5));
-        
-        if(uAlphaParticles < 0.5) {
-          if(d > 0.5) {
-            discard;
-          }
-          gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), 1.0);
-        } else {
-          float circle = smoothstep(0.5, 0.4, d) * 0.8;
-          gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), circle);
-        }
-      }
-    `;
-
-    const program = new Program(gl, {
-      vertex,
-      fragment,
-      uniforms: {
-        uTime: { value: 0 },
-        uSpread: { value: particleSpread },
-        uBaseSize: { value: particleBaseSize * pixelRatio },
-        uSizeRandomness: { value: sizeRandomness },
-        uAlphaParticles: { value: alphaParticles ? 1 : 0 }
-      },
-      transparent: true,
-      depthTest: false
-    });
-
-    const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
-
-    let animationFrameId;
-    let lastTime = performance.now();
-    let elapsed = 0;
-
-    const update = t => {
-      animationFrameId = requestAnimationFrame(update);
-      const delta = t - lastTime;
-      lastTime = t;
-      elapsed += delta * speed;
-
-      program.uniforms.uTime.value = elapsed * 0.001;
-
-      if (moveParticlesOnHover) {
-        particles.position.x = -this.mouse.x * particleHoverFactor;
-        particles.position.y = -this.mouse.y * particleHoverFactor;
-      } else {
-        particles.position.x = 0;
-        particles.position.y = 0;
-      }
-
-      if (!disableRotation) {
-        particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1;
-        particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15;
-        particles.rotation.z += 0.01 * speed;
-      }
-
-      renderer.render({ scene: particles, camera });
+      renderer.render(scene, camera);
     };
-
-    animationFrameId = requestAnimationFrame(update);
+    frameId = requestAnimationFrame(animate);
 
     this.cleanup = () => {
+      cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
-      if (moveParticlesOnHover) {
-        container.removeEventListener('mousemove', handleMouseMove);
+      ro.disconnect();
+      eventEl.removeEventListener('mousemove', onMouseMove);
+      eventEl.removeEventListener('mouseenter', onMouseEnter);
+      eventEl.removeEventListener('mouseleave', onMouseLeave);
+      eventEl.removeEventListener('click', onClick);
+      if (mount.contains(renderer.domElement)) {
+        mount.removeChild(renderer.domElement);
       }
-      cancelAnimationFrame(animationFrameId);
-      if (container.contains(gl.canvas)) {
-        container.removeChild(gl.canvas);
-      }
+      renderer.dispose();
+      material.dispose();
     };
   }
 }
 
+
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Initialize Hero WebGL Particles
+  // Initialize Hero Aether Gold Particles
   const heroSection = document.getElementById('home');
   if (heroSection) {
-    new WebGLParticles(heroSection, {
-      particleColors: ["#ffffff"],
-      particleCount: 200,
-      particleSpread: 10,
-      speed: 0.1,
-      particleBaseSize: 100,
-      moveParticlesOnHover: true,
-      alphaParticles: false,
-      disableRotation: false,
-      pixelRatio: 1
+    new AetherGoldParticles(heroSection);
+  }
+
+  // Initialize Magic Rings in About section
+  const aboutRingsContainer = document.getElementById('about-magic-rings');
+  const aboutSection = document.getElementById('about');
+  if (aboutRingsContainer && aboutSection) {
+    new VanillaMagicRings(aboutRingsContainer, {
+      color: '#A37B1B',
+      colorTwo: '#FFDF7A',
+      speed: 0.8,
+      ringCount: 6,
+      attenuation: 6.0,
+      lineThickness: 3.5,
+      baseRadius: 0.28,
+      radiusStep: 0.07,
+      scaleRate: 0.1,
+      opacity: 1.0,
+      blur: 0,
+      noiseAmount: 0.05,
+      rotation: 20,
+      ringGap: 1.6,
+      fadeIn: 0.7,
+      fadeOut: 0.5,
+      followMouse: true,
+      mouseInfluence: 0.15,
+      hoverScale: 1.15,
+      parallax: 0.04,
+      clickBurst: true,
+      eventSource: aboutSection
     });
   }
 
@@ -288,7 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
               curtain.style.transform  = 'translateY(-100%)';
             }, 600);
           }, 100);
-        }, 500);
+        }, 600);
       }
     });
   });
@@ -631,4 +811,129 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1500);
     });
   }
+
+  // ═══════════════════════════════════════════════════
+  //  WE ALSO WORK WITH — LOGO MARQUEE (pure JS/CSS)
+  // ═══════════════════════════════════════════════════
+  const PW_PARTNERS = [
+    { src: 'images/1.jpeg',  alt: 'Tasheel',                  name: 'Tasheel' },
+    { src: 'images/2.jpeg',  alt: 'Amer',                     name: 'Amer' },
+    { src: 'images/3.jpeg',  alt: 'Dubai Courts',             name: 'Dubai Courts' },
+    { src: 'images/4.jpeg',  alt: 'Dubai Police',             name: 'Dubai Police' },
+    { src: 'images/5.jpeg',  alt: 'RTA',                      name: 'Roads & Transport' },
+    { src: 'images/6.jpeg',  alt: 'Dubai Economy & Tourism',  name: 'Dubai DET' },
+    { src: 'images/Screenshot 2026-06-18 133820.png', alt: 'Shams',     name: 'Sharjah Media City' },
+    { src: 'images/Screenshot 2026-06-18 133828.png', alt: 'RAKEZ',     name: 'RAKEZ' },
+    { src: 'images/Screenshot 2026-06-18 133840.png', alt: 'Meydan FZ', name: 'Meydan FZ' },
+  ];
+
+  function pwBuildCard(p) {
+    const li = document.createElement('li');
+    li.className = 'pw-item';
+    li.setAttribute('role', 'listitem');
+    li.innerHTML = `
+      <div class="pw-card">
+        <img src="${p.src}" alt="${p.alt}" loading="eager" decoding="async" />
+        <span class="pw-name">${p.name}</span>
+      </div>`;
+    return li;
+  }
+
+  function pwBuildList(logos, hidden) {
+    const ul = document.createElement('ul');
+    ul.className = 'pw-list';
+    ul.setAttribute('role', 'list');
+    if (hidden) ul.setAttribute('aria-hidden', 'true');
+    logos.forEach(p => ul.appendChild(pwBuildCard(p)));
+    return ul;
+  }
+
+  class PwLogoLoop {
+    constructor({ trackEl, logos, speed, direction }) {
+      this.trackEl   = trackEl;
+      this.logos     = logos;
+      this.speed     = speed;
+      this.direction = direction;
+      this.offset    = 0;
+      this.velocity  = 0;
+      this.target    = direction === 'left' ? speed : -speed;
+      this.seqWidth  = 0;
+      this.rafId     = null;
+      this.lastTs    = null;
+      this.isHovered = false;
+      this.TAU       = 0.25;
+      this._init();
+    }
+
+    _init() {
+      this.trackEl.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        this.trackEl.appendChild(pwBuildList(this.logos, i > 0));
+      }
+      const imgs = this.trackEl.querySelectorAll('img');
+      let remaining = imgs.length || 1;
+      const onLoad = () => { if (--remaining <= 0) this._measureAndStart(); };
+      imgs.length === 0 ? this._measureAndStart()
+        : imgs.forEach(img => img.complete ? onLoad() : (img.addEventListener('load', onLoad, { once: true }), img.addEventListener('error', onLoad, { once: true })));
+
+      this.trackEl.addEventListener('mouseenter', () => { this.isHovered = true; });
+      this.trackEl.addEventListener('mouseleave', () => { this.isHovered = false; });
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => this._measureAndStart()).observe(this.trackEl.parentElement);
+      }
+    }
+
+    _measureAndStart() {
+      const first = this.trackEl.querySelector('.pw-list');
+      if (!first) return;
+      this.seqWidth = first.getBoundingClientRect().width;
+      this.offset = 0;
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.lastTs = null;
+      this.rafId = requestAnimationFrame(ts => this._frame(ts));
+    }
+
+    _frame(ts) {
+      if (this.lastTs === null) this.lastTs = ts;
+      const dt = Math.min((ts - this.lastTs) / 1000, 0.05);
+      this.lastTs = ts;
+      const targetV = this.isHovered ? 0 : this.target;
+      this.velocity += ((targetV - this.velocity) * (1 - Math.exp(-dt / this.TAU)));
+      if (this.seqWidth > 0) {
+        this.offset = ((this.offset + this.velocity * dt) % this.seqWidth + this.seqWidth) % this.seqWidth;
+        this.trackEl.style.transform = `translate3d(${-this.offset}px,0,0)`;
+      }
+      this.rafId = requestAnimationFrame(ts => this._frame(ts));
+    }
+  }
+
+  const pwTrack1 = document.getElementById('pwTrack1');
+  const pwTrack2 = document.getElementById('pwTrack2');
+  if (pwTrack1) new PwLogoLoop({ trackEl: pwTrack1, logos: PW_PARTNERS, speed: 68, direction: 'left' });
+  if (pwTrack2) new PwLogoLoop({ trackEl: pwTrack2, logos: [...PW_PARTNERS].reverse(), speed: 52, direction: 'right' });
+
+  // Partner stats counter
+  const pwStatsEl = document.querySelector('.pw-stats');
+  if (pwStatsEl) {
+    let pwDone = false;
+    new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !pwDone) {
+        pwDone = true;
+        [['pwNum1', 6, '+'], ['pwNum2', 3, '+']].forEach(([id, target, suffix]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          let s = null;
+          const step = ts => {
+            if (!s) s = ts;
+            const p = Math.min((ts - s) / 1600, 1);
+            el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }
+    }, { threshold: 0.3 }).observe(pwStatsEl);
+  }
+
 });
