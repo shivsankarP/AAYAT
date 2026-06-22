@@ -976,6 +976,16 @@ section {
   line-height: 1.6;
 }
 
+.contact-val a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.contact-val a:hover {
+  color: var(--gold-light);
+}
+
 .contact-form {
   display: flex;
   flex-direction: column;
